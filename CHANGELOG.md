@@ -9,6 +9,8 @@ consumer pins an immutable tag and upgrades through its own pull request.
 
 ## [Unreleased]
 
+## [0.25.1] — 2026-12-14
+
 ### Changed
 
 - **Cost-affecting:** `gemini-4-carbon` and `google/gemini-4-carbon` move from
