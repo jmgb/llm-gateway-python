@@ -23,7 +23,7 @@ from typing import Literal
 from llm_gateway.contracts import ReasoningEffort
 from llm_gateway.pricing import AudioRate, ImageRate, ModelRate, VideoRate
 
-CATALOG_VERSION = "2026-11-21.1"
+CATALOG_VERSION = "2026-12-14.1"
 """Bump on every price change. Recorded alongside every amount."""
 
 Provider = str
@@ -583,11 +583,11 @@ _ENTRIES: tuple[ModelInfo, ...] = (
     _m(
         "gemini-4-carbon",
         "gemini",
-        "2.00",
-        "10.00",
+        "4.00",
+        "20.00",
         notes=(
-            "Gemini 4 Carbon introductory price through 2026-11-30; "
-            "standard price changes to USD 4/20 per MTok on 2026-12-01"
+            "Gemini 4 Carbon standard rate since 2026-12-01 (USD 4/20 per MTok); "
+            "it was USD 2/10 through 2026-11-30"
         ),
         reasoning_efforts=GEMINI_4_CARBON_REASONING_EFFORTS,
         supports_temperature=False,
@@ -648,12 +648,12 @@ _ENTRIES: tuple[ModelInfo, ...] = (
     _m(
         "google/gemini-4-carbon",
         "openrouter",
-        "2.00",
-        "10.00",
+        "4.00",
+        "20.00",
         input_modalities=("text", "image", "audio", "video", "file"),
         notes=(
-            "OpenRouter currently lists USD 2/10 per MTok; Google changes to "
-            "USD 4/20 on 2026-12-01, so reverify OpenRouter's rate then"
+            "OpenRouter lists USD 4/20 per MTok (verified 2026-12-14), "
+            "matching Google's standard rate since 2026-12-01"
         ),
         reasoning_efforts=GEMINI_4_CARBON_REASONING_EFFORTS,
         supports_temperature=False,

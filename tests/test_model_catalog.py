@@ -281,8 +281,8 @@ class TestIdentity:
             info = lookup_model(model_id)
             assert info is not None
             assert info.provider == provider
-            assert info.input_usd_per_mtok == Decimal("2.00")
-            assert info.output_usd_per_mtok == Decimal("10.00")
+            assert info.input_usd_per_mtok == Decimal("4.00")
+            assert info.output_usd_per_mtok == Decimal("20.00")
             assert info.deprecated is False
             assert info.supports_temperature is False
             assert info.reasoning_efforts == ("low", "medium", "high")
@@ -567,8 +567,8 @@ class TestPricesAndVersionMoveTogether:
     here in the same commit.
     """
 
-    PRICED_AT_VERSION = "2026-11-21.1"
-    PRICE_FINGERPRINT = "58ff12af1515d3b5bc62c89568ad25cc700dc0ca675f45373198141a4d07d59b"
+    PRICED_AT_VERSION = "2026-12-14.1"
+    PRICE_FINGERPRINT = "855b36a12dbac703a06b8222ed1141bfb9123d76e8b4c1f59937e4c93920d26f"
 
     @staticmethod
     def _fingerprint() -> str:

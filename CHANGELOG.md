@@ -9,6 +9,13 @@ consumer pins an immutable tag and upgrades through its own pull request.
 
 ## [Unreleased]
 
+### Changed
+
+- **Cost-affecting:** `gemini-4-carbon` and `google/gemini-4-carbon` move from
+  `$2.00` / `$10.00` to `$4.00` / `$20.00` per 1M tokens, Google's standard rate
+  since 2026-12-01, also listed by OpenRouter. Catalogue version
+  `2026-12-14.1`.
+
 ## [0.25.0] — 2026-11-21
 
 ### Added

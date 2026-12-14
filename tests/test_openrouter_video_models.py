@@ -29,7 +29,7 @@ MODELS = (
     ("bytedance-seed/seed-2.0-mini", "0.10", "0.40", ("text", "image", "video")),
     ("qwen/qwen3.8-omni-flash", "0.15", "0.47", ("text", "image", "audio", "video")),
     ("google/gemini-4-hydrogen", "1.50", "7.50", ("text", "image", "audio", "video", "file")),
-    ("google/gemini-4-carbon", "2.00", "10.00", ("text", "image", "audio", "video", "file")),
+    ("google/gemini-4-carbon", "4.00", "20.00", ("text", "image", "audio", "video", "file")),
 )
 
 

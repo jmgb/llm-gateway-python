@@ -56,14 +56,11 @@ effort. The gateway drops `temperature` and forwards `verbosity` to OpenAI.
 
 ## Gemini 4 standard rates
 
-Google's standard API rates for Gemini 4 Carbon are introductory through
-November 30, 2026: `$2` input / `$10` output per 1M tokens. They become `$4` /
-`$20` on December 1, 2026. Gemini 4 Hydrogen is `$1.50` / `$7.50` per 1M
-tokens. Output rates include thinking tokens. The catalogue currently records
-the active standard rates. On December 1, review Google's Carbon rate and
-recheck OpenRouter's catalog before updating either price and bumping
-`CATALOG_VERSION`; OpenRouter currently lists the same rates but has not
-announced a corresponding price change.
+Google's standard API rates for Gemini 4 Carbon are `$4` input / `$20` output
+per 1M tokens since December 1, 2026 (they were `$2` / `$10` through November
+30, 2026). Gemini 4 Hydrogen is `$1.50` / `$7.50` per 1M tokens. Output rates
+include thinking tokens. OpenRouter lists the same `$4` / `$20` for Carbon
+(verified December 14, 2026), so both catalogue entries carry it.
 
 The deprecated `gpt-5.6` pair is still resolvable, so a caller pinned to either
 id keeps routing and keeps being priced. Deprecation only bars them from
