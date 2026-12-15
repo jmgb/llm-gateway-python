@@ -10,7 +10,7 @@ Neither file belongs in the package distribution.
 
 ## Language
 
-**Everything that lands in the repository is written in English** — comments,
+Everything that lands in the repository is written in English — comments,
 docstrings, identifiers, test names, test data, commit messages, PR
 descriptions, and all Markdown. This is a published package; its readers are
 not assumed to share the maintainer's first language.
@@ -126,8 +126,8 @@ half-applied.
 
 `--publish` still exists and uploads from this machine with
 `UV_PUBLISH_TOKEN`, read from the environment or from a local `.env`. It is the
-fallback for when Actions is unavailable, not the normal path. **Never use both
-publishers for one version**: PyPI refuses a re-upload of the same file, and
+fallback for when Actions is unavailable, not the normal path. Never use both
+publishers for one version: PyPI refuses a re-upload of the same file, and
 the run fails after the tag already exists.
 
 Run this flow when a change is ready for consumers — when the maintainer asks
@@ -209,12 +209,12 @@ stating the guarantee — `test_an_unknown_model_is_none_not_a_guess`, not
 `test_lookup_model`. Match the surrounding density; this codebase comments
 sparsely but substantially.
 
-## Reglas transversales
+## Working with other agents
 
 - After completing a task and passing the relevant checks, commit its files locally without asking. Exclude unrelated changes; push only with explicit authorization.
-- Puede haber varias sesiones de agentes trabajando a la vez en este repo: comprueba `git status` y que el HEAD es tuyo antes de stagear, commitear o reescribir historia.
-- Aplica siempre KISS: la solución más pequeña y simple que resuelva el caso actual.
+- Other agent sessions may be working in this repository at the same time: check `git status` and that `HEAD` is yours before staging, committing or rewriting history.
+- Keep it simple (KISS): the smallest solution that solves the current case.
 
-## Secretos
+## Secrets
 
-Leer o ver un secreto en una sesión no obliga a rotarlo. Se rotan cada 90 días para minimizar riesgos, salvo que se expongan en un sitio público o a terceros o queden invalidados: entonces, en el momento.
+Seeing a secret in a session does not oblige you to rotate it. Secrets are rotated every 90 days, and immediately if one is exposed in a public place or to third parties, or is invalidated.
