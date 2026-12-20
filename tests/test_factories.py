@@ -249,6 +249,9 @@ class TestOpenRouter:
             gemini_client=SimpleNamespace(), openrouter_client=SimpleNamespace()
         )
 
+        assert registry.resolve("gemini-helium").name == "gemini"
+        assert registry.resolve("models/gemini-helium").name == "gemini"
+        assert registry.resolve("google/gemini-helium").name == "openrouter"
         assert registry.resolve("gemini-4-hydrogen").name == "gemini"
         assert registry.resolve("google/gemini-4-hydrogen").name == "openrouter"
         assert registry.resolve("gemini-4-carbon").name == "gemini"

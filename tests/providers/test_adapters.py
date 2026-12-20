@@ -22,6 +22,7 @@ from llm_gateway import (
     Message,
     ProviderError,
     RateLimitedError,
+    ReasoningEffort,
     ResponseFormat,
     RoutingPreference,
 )
@@ -539,6 +540,18 @@ class TestGeminiAdapter:
 
         assert recorder.kwargs["config"]["thinking_config"] == {"thinking_level": "XHIGH"}
 
+    @pytest.mark.parametrize("effort", ("minimal", "xhigh"))
+    async def test_it_maps_helium_reasoning_effort_to_a_thinking_level(
+        self, effort: ReasoningEffort
+    ) -> None:
+        recorder = Recorder(SimpleNamespace(text="x", usage_metadata=None))
+
+        await GeminiAdapter(self._client(recorder)).generate(
+            _request(reasoning_effort=effort), model="gemini-helium"
+        )
+
+        assert recorder.kwargs["config"]["thinking_config"] == {"thinking_level": effort.upper()}
+
     async def test_it_maps_gemini_4_carbon_reasoning_effort_to_a_thinking_level(self) -> None:
         recorder = Recorder(SimpleNamespace(text="x", usage_metadata=None))
 
@@ -548,8 +561,8 @@ class TestGeminiAdapter:
 
         assert recorder.kwargs["config"]["thinking_config"] == {"thinking_level": "MEDIUM"}
 
-    @pytest.mark.parametrize("model", ("gemini-4-hydrogen", "gemini-4-carbon"))
-    async def test_gemini_4_ignores_temperature(self, model: str) -> None:
+    @pytest.mark.parametrize("model", ("gemini-helium", "gemini-4-hydrogen", "gemini-4-carbon"))
+    async def test_gemini_4_and_helium_ignore_temperature(self, model: str) -> None:
         recorder = Recorder(SimpleNamespace(text="x", usage_metadata=None))
 
         await GeminiAdapter(self._client(recorder)).generate(_request(temperature=0.2), model=model)
@@ -703,6 +716,16 @@ class TestOpenRouterAdapter:
         )
 
         assert recorder.kwargs["extra_body"] == {"reasoning": {"effort": "xhigh"}}
+
+    async def test_helium_receives_its_effort_and_never_a_temperature(self) -> None:
+        recorder = Recorder(self._reply())
+
+        await OpenRouterAdapter(self._client(recorder)).generate(
+            _request(reasoning_effort="minimal", temperature=0.2), model="google/gemini-helium"
+        )
+
+        assert recorder.kwargs["extra_body"] == {"reasoning": {"effort": "minimal"}}
+        assert "temperature" not in recorder.kwargs
 
     async def test_other_openrouter_models_do_not_receive_hydrogen_reasoning_fields(self) -> None:
         recorder = Recorder(self._reply())

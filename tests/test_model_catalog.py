@@ -273,6 +273,20 @@ class TestIdentity:
             assert info.supports_temperature is False
             assert info.reasoning_efforts == ("low", "medium", "high", "xhigh")
 
+    def test_gemini_helium_is_catalogued_direct_and_on_openrouter(self) -> None:
+        for model_id, provider in (
+            ("gemini-helium", "gemini"),
+            ("google/gemini-helium", "openrouter"),
+        ):
+            info = lookup_model(model_id)
+            assert info is not None
+            assert info.provider == provider
+            assert info.input_usd_per_mtok == Decimal("1.50")
+            assert info.output_usd_per_mtok == Decimal("7.50")
+            assert info.deprecated is False
+            assert info.supports_temperature is False
+            assert info.reasoning_efforts == ("minimal", "low", "medium", "high", "xhigh")
+
     def test_gemini_4_carbon_is_catalogued_direct_and_on_openrouter(self) -> None:
         for model_id, provider in (
             ("gemini-4-carbon", "gemini"),
@@ -344,6 +358,10 @@ class TestProviderRouting:
     def test_gemini_4_hydrogen_routes_to_its_declared_provider(self) -> None:
         assert resolve_provider("gemini-4-hydrogen") == "gemini"
         assert resolve_provider("google/gemini-4-hydrogen") == "openrouter"
+
+    def test_gemini_helium_routes_to_its_declared_provider(self) -> None:
+        assert resolve_provider("gemini-helium") == "gemini"
+        assert resolve_provider("google/gemini-helium") == "openrouter"
 
     def test_gemini_4_carbon_routes_to_its_declared_provider(self) -> None:
         assert resolve_provider("gemini-4-carbon") == "gemini"
@@ -567,8 +585,8 @@ class TestPricesAndVersionMoveTogether:
     here in the same commit.
     """
 
-    PRICED_AT_VERSION = "2026-12-14.1"
-    PRICE_FINGERPRINT = "855b36a12dbac703a06b8222ed1141bfb9123d76e8b4c1f59937e4c93920d26f"
+    PRICED_AT_VERSION = "2026-12-20.1"
+    PRICE_FINGERPRINT = "d9b5e8b1d3af5033fb15ac54086c59a70e973cb2652a8dcf1028dd6fa1b34185"
 
     @staticmethod
     def _fingerprint() -> str:
@@ -632,8 +650,10 @@ class TestDeclaredRequestOptions:
         assert info is not None
         assert info.supports_temperature is True
 
-    def test_gemini_4_hydrogen_declares_that_it_ignores_temperature(self) -> None:
+    def test_gemini_4_and_helium_declare_that_they_ignore_temperature(self) -> None:
         for model_id in (
+            "gemini-helium",
+            "google/gemini-helium",
             "gemini-4-hydrogen",
             "google/gemini-4-hydrogen",
             "gemini-4-carbon",

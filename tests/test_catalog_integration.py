@@ -50,6 +50,7 @@ class TestRoutingUsesTheCatalogue:
         )
 
         assert registry.resolve("gemini-3.8-flash").name == "gemini"
+        assert registry.resolve("gemini-helium").name == "gemini"
         assert registry.resolve("gemini-4-hydrogen").name == "gemini"
         assert registry.resolve("gemini-4-carbon").name == "gemini"
         assert registry.resolve("gpt-6-sol").name == "openai"
@@ -59,6 +60,9 @@ class TestRoutingUsesTheCatalogue:
 @pytest.mark.parametrize(
     ("model", "effort", "expected"),
     (
+        ("google/gemini-helium", "none", "minimal"),
+        ("google/gemini-helium", "minimal", "minimal"),
+        ("google/gemini-helium", "max", "xhigh"),
         ("google/gemini-4-hydrogen", "none", "low"),
         ("google/gemini-4-hydrogen", "minimal", "low"),
         ("google/gemini-4-hydrogen", "max", "xhigh"),

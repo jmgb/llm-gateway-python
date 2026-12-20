@@ -640,8 +640,8 @@ fallback that inherited it from another model.
 Reasoning effort is checked the same way. OpenAI's reasoning models support
 `none`, `low`, `medium`, `high`, `xhigh`, and `max`; Gemini 3 Flash supports
 `minimal`, `low`, `medium`, and `high`; Gemini 3 Pro and Groq GPT-OSS support
-`low`, `medium`, and `high`. Gemini 4 Hydrogen supports `low`, `medium`,
-`high`, and `xhigh`; Gemini 4 Carbon supports `low`, `medium`, and `high`.
+`low`, `medium`, and `high`. Gemini Helium supports `minimal`, `low`, `medium`,
+`high`, and `xhigh`; Gemini 4 Hydrogen supports the same levels except `minimal`; Gemini 4 Carbon supports `low`, `medium`, and `high`.
 If a model cannot honour the requested effort,
 the gateway sends the nearest one it supports, choosing the cheaper of two
 equally near — `none` becomes `low` on Gemini 3 Pro, `max` becomes `high` —
@@ -662,7 +662,7 @@ aggregator has that choice, so OpenRouter is the one adapter declaring
 from llm_gateway import LLMRequest, RoutingPreference
 
 LLMRequest(
-    model="google/gemini-4-hydrogen",
+    model="google/gemini-helium",
     routing=RoutingPreference(optimise_for="throughput"),
 )
 ```
@@ -712,7 +712,7 @@ async def main() -> None:
         gateway = LLMGateway(registry=build_registry(openrouter_client=client))
         result = await gateway.generate(
             LLMRequest(
-                model="google/gemini-4-hydrogen",
+                model="google/gemini-helium",
                 messages=(
                     Message(
                         "user",
@@ -739,8 +739,8 @@ if __name__ == "__main__":
 
 The application reads the environment here; the package never loads keys or
 `.env` files itself. Register `openrouter_client` even if you already have a
-Google client: `google/gemini-4-hydrogen` uses OpenRouter, while
-`gemini-4-hydrogen` selects the direct Google adapter, which currently rejects
+Google client: `google/gemini-helium` uses OpenRouter, while
+`gemini-helium` selects the direct Google adapter, which currently rejects
 visual message inputs.
 
 For a remote source, replace the `VideoInput(...)` with
@@ -778,11 +778,12 @@ The current video-understanding routes through OpenRouter include:
 | `bytedance-seed/seed-2.0-mini` | `$0.10` | `$0.40` |
 | `qwen/qwen3.8-omni-flash` | `$0.15` | `$0.47` |
 | `qwen/qwen4-max` | `$1.425` | `$4.275` |
+| `google/gemini-helium` | `$1.50` | `$7.50` |
 | `google/gemini-4-hydrogen` | `$1.50` | `$7.50` |
 | `google/gemini-4-carbon` | `$2.00` | `$10.00` |
 
 These are the November 17, 2026 [OpenRouter API](https://openrouter.ai/api/v1/models)
-rates, not fixed costs per minute of footage. Seed 2.0 Mini and Lite double
+rates (Helium's were read on December 20, 2026), not fixed costs per minute of footage. Seed 2.0 Mini and Lite double
 **both** rates at 128,000 input tokens; the catalogue applies that band to the
 whole request. Seed routes have a 262,144-token context; Qwen routes have 1M,
 and the Gemini 4 routes have 1,048,576. Carbon's current rate is introductory;

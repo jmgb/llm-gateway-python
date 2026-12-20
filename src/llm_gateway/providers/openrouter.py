@@ -52,7 +52,11 @@ CAPABILITIES = ProviderCapabilities(
     reports_token_usage=True,
 )
 
-_GEMINI_4_REASONING_MODELS = {"google/gemini-4-hydrogen", "google/gemini-4-carbon"}
+_GEMINI_4_REASONING_MODELS = {
+    "google/gemini-helium",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+}
 
 
 class OpenRouterAdapter:

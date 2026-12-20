@@ -189,7 +189,12 @@ this boundary: the call went out without thinking and nothing said so.
 
 
 def _is_gemini_4_reasoning_model(model: str) -> bool:
-    return model.removeprefix("models/") in {"gemini-4-hydrogen", "gemini-4-carbon"}
+    """Helium belongs here although its id does not carry the generation."""
+    return model.removeprefix("models/") in {
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-4-carbon",
+    }
 
 
 def _is_gemini_reasoning_model(model: str) -> bool:

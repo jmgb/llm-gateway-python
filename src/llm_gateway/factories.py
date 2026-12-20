@@ -26,7 +26,15 @@ from llm_gateway.providers.wavespeed import WaveSpeedAdapter, WaveSpeedHttpClien
 from llm_gateway.registry import ProviderRegistry
 
 OPENAI_MODEL_PREFIXES = ("gpt-", "o1", "o3", "o4", "chatgpt-")
-GEMINI_MODEL_PREFIXES = ("gemini-3", "models/gemini-3", "gemini-4", "models/gemini-4")
+GEMINI_MODEL_PREFIXES = (
+    "gemini-3",
+    "models/gemini-3",
+    "gemini-4",
+    "models/gemini-4",
+    # Helium carries no generation number, so no versioned prefix covers it.
+    "gemini-helium",
+    "models/gemini-helium",
+)
 GROQ_MODEL_PREFIXES = (
     "llama",
     "mixtral",

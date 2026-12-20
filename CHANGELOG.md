@@ -9,6 +9,15 @@ consumer pins an immutable tag and upgrades through its own pull request.
 
 ## [Unreleased]
 
+### Added
+
+- Catalogue and route Gemini Helium through Google (`gemini-helium`) and
+  OpenRouter (`google/gemini-helium`) at `$1.50` / `$7.50` per 1M tokens, the
+  rate of Gemini 4 Hydrogen, which it succeeds and which stays catalogued. It
+  accepts `minimal`, `low`, `medium`, `high` and `xhigh` reasoning, so `none`
+  and `minimal` reach it as `minimal` where Hydrogen received `low`.
+  Temperature is omitted. Catalogue version `2026-12-20.1`.
+
 ## [0.25.1] — 2026-12-14
 
 ### Changed

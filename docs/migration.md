@@ -275,6 +275,19 @@ The Gemini extra now requires `google-genai>=2.34,<3`. The package requires
 Python 3.13 or newer. See [pricing](pricing.md) for current rates and the
 announced end of Carbon's introductory Google rate.
 
+## Upgrading to 0.26.0
+
+Gemini Helium succeeds Gemini 4 Hydrogen at the same price. Replace
+`gemini-4-hydrogen` with `gemini-helium`, and `google/gemini-4-hydrogen` with
+`google/gemini-helium`. The id carries no generation number, so review any
+application check that matches `gemini-4`. Hydrogen stays in the catalogue:
+pinned callers keep routing, and past usage keeps its price.
+
+Helium accepts `minimal` besides Hydrogen's levels. A caller that sends `none`
+or `minimal` reached Hydrogen as `low` and reaches Helium as `minimal`, with
+less thinking. State `low` to keep the previous level. Temperature is omitted,
+as it is for Hydrogen.
+
 ## Adding video to a consumer facade (0.23.0)
 
 Updating a dependency makes `VideoInput` available; it does not add a video
@@ -286,7 +299,7 @@ For an existing integration:
 1. Pin `neutral-llm-gateway[openrouter]==0.23.0`, preserving the other extras you
    use, and regenerate the lockfile. The runtime requires Python 3.13 or later.
 2. Build and register an OpenRouter client using the application's credential.
-   A registered Google client does not serve `google/gemini-4-hydrogen`.
+   A registered Google client does not serve `google/gemini-helium`.
 3. Add an optional keyword-only `videos: tuple[VideoInput, ...] = ()` parameter
    to the facade and forward it through every intermediate runner/message
    builder. Keep existing positional arguments, text defaults, tenant accounting
@@ -296,7 +309,7 @@ For an existing integration:
    video-input channel. Preserve these fields when rebuilding history; never
    turn sources into strings or URLs embedded only in prompt text.
 5. Call `LLMGateway.generate()` with an OpenRouter model that accepts video.
-   `google/gemini-4-hydrogen` is the example model; the application's video
+   `google/gemini-helium` (catalogued since 0.26.0) is the example model; the application's video
    default belongs to its own configuration. `generate_video()` creates new
    footage and does not analyse a supplied clip.
 

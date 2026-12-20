@@ -106,5 +106,6 @@ async def test_every_declared_effort_is_forwarded_by_the_adapter_that_serves_it(
             model=info.id,
         )
 
-        expected = effort.upper() if info.id in {"gemini-4-carbon", "gemini-4-hydrogen"} else effort
+        uppercase_ids = {"gemini-helium", "gemini-4-carbon", "gemini-4-hydrogen"}
+        expected = effort.upper() if info.id in uppercase_ids else effort
         assert sent_effort(recorder.kwargs) == expected, f"{info.id} dropped {effort!r}"

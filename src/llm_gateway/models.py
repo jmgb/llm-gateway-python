@@ -23,7 +23,7 @@ from typing import Literal
 from llm_gateway.contracts import ReasoningEffort
 from llm_gateway.pricing import AudioRate, ImageRate, ModelRate, VideoRate
 
-CATALOG_VERSION = "2026-12-14.1"
+CATALOG_VERSION = "2026-12-20.1"
 """Bump on every price change. Recorded alongside every amount."""
 
 Provider = str
@@ -52,6 +52,13 @@ GEMINI_3_PRO_REASONING_EFFORTS: tuple[ReasoningEffort, ...] = (
     "low",
     "medium",
     "high",
+)
+GEMINI_HELIUM_REASONING_EFFORTS: tuple[ReasoningEffort, ...] = (
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
 )
 GEMINI_4_HYDROGEN_REASONING_EFFORTS: tuple[ReasoningEffort, ...] = (
     "low",
@@ -572,6 +579,15 @@ _ENTRIES: tuple[ModelInfo, ...] = (
         reasoning_efforts=GEMINI_3_FLASH_REASONING_EFFORTS,
     ),
     _m(
+        "gemini-helium",
+        "gemini",
+        "1.50",
+        "7.50",
+        notes="Gemini Helium, successor to Gemini 4 Hydrogen; ignores sampling parameters",
+        reasoning_efforts=GEMINI_HELIUM_REASONING_EFFORTS,
+        supports_temperature=False,
+    ),
+    _m(
         "gemini-4-hydrogen",
         "gemini",
         "1.50",
@@ -635,6 +651,16 @@ _ENTRIES: tuple[ModelInfo, ...] = (
     _m("google/gemini-3.5-flash-lite", "openrouter", "0.30", "2.50"),
     _m("google/gemini-3.6-flash", "openrouter", "1.50", "7.50", deprecated=True),
     _m("google/gemini-3.8-flash", "openrouter", "0.75", "3.75"),
+    _m(
+        "google/gemini-helium",
+        "openrouter",
+        "1.50",
+        "7.50",
+        input_modalities=("text", "image", "audio", "video", "file"),
+        notes="Gemini Helium; reasoning effort forwarded to the model",
+        reasoning_efforts=GEMINI_HELIUM_REASONING_EFFORTS,
+        supports_temperature=False,
+    ),
     _m(
         "google/gemini-4-hydrogen",
         "openrouter",

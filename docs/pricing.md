@@ -58,7 +58,8 @@ effort. The gateway drops `temperature` and forwards `verbosity` to OpenAI.
 
 Google's standard API rates for Gemini 4 Carbon are `$4` input / `$20` output
 per 1M tokens since December 1, 2026 (they were `$2` / `$10` through November
-30, 2026). Gemini 4 Hydrogen is `$1.50` / `$7.50` per 1M tokens. Output rates
+30, 2026). Gemini Helium and Gemini 4 Hydrogen are both `$1.50` / `$7.50` per 1M
+tokens, on Google and on OpenRouter (verified December 20, 2026). Output rates
 include thinking tokens. OpenRouter lists the same `$4` / `$20` for Carbon
 (verified December 14, 2026), so both catalogue entries carry it.
 
