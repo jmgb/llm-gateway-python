@@ -9,6 +9,8 @@ consumer pins an immutable tag and upgrades through its own pull request.
 
 ## [Unreleased]
 
+## [0.26.0] — 2026-12-20
+
 ### Added
 
 - Catalogue and route Gemini Helium through Google (`gemini-helium`) and
